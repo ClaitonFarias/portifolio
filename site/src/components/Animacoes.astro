@@ -45,21 +45,11 @@
     document.querySelectorAll('.rv').forEach((el) => el.classList.add('visivel'));
   }
 
-  // Fallback: --p = progresso do elemento pela viewport (mesma régua de `cover` do CSS).
-  const progressivos = raiz.classList.contains('fb')
-    ? Array.from(document.querySelectorAll<HTMLElement>('[data-prog]'))
-    : [];
   const nav = document.querySelector<HTMLElement>('.nav');
   let pendente = false;
   function atualizar() {
     pendente = false;
     nav?.classList.toggle('rolou', scrollY > LIMIAR_NAV_PX);
-    for (const el of progressivos) {
-      const [de, ate] = (el.dataset.prog ?? '0 1').split(' ').map(Number);
-      const r = el.getBoundingClientRect();
-      const cobertura = (innerHeight - r.top) / (innerHeight + r.height);
-      el.style.setProperty('--p', String(limitar((cobertura - de) / (ate - de))));
-    }
   }
   addEventListener('scroll', () => {
     if (pendente) return;

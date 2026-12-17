@@ -1,23 +1,11 @@
 /* Movimento guiado por rolagem.
-   Motor único: propriedades registradas (--p progresso, --r revelação) animadas por
-   animation-timeline (classe .tl). Sem suporte, Animacoes.astro grava --p (classe .fb)
-   e usa IntersectionObserver nas revelações. Reduced-motion/sem JS: estado final estático. */
-@property --p { syntax: '<number>'; inherits: true; initial-value: 1; }
+   Motor único: propriedades registradas (--r revelação, --y deriva) animadas por
+   animation-timeline (classe .tl). Sem suporte (classe .fb), Animacoes.astro usa
+   IntersectionObserver nas revelações. Reduced-motion/sem JS: estado final estático. */
 @property --r { syntax: '<number>'; inherits: true; initial-value: 1; }
 @property --y { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@keyframes prog { from { --p: 0; } to { --p: 1; } }
 @keyframes revelar { from { --r: 0; } to { --r: 1; } }
 @keyframes deriva { to { --y: -22rem; } }
-
-/* Manifesto: cada palavra acende conforme --p; k/n posiciona a palavra na sequência */
-.manifesto { background: radial-gradient(60rem 26rem at 50% 50%, rgb(94 234 212 / .07), transparent 70%); }
-.manifesto__texto { --apagado: #646f7d; --aceso: #eef1f5; display: grid; gap: clamp(1.8rem, 4.5vw, 3.2rem); justify-items: center; text-align: center; font-size: clamp(1.45rem, 3.3vw, 2.7rem); line-height: 1.18; letter-spacing: -.03em; font-weight: 650; }
-.manifesto__bloco { max-width: 64rem; text-wrap: balance; }
-.manifesto__rotulo { display: block; margin-bottom: .6rem; font-family: var(--mono); font-size: .72rem; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: var(--acento-2); }
-.manifesto__bloco .w--n { font-family: var(--mono); font-size: .92em; letter-spacing: -.06em; }
-.w { --v: clamp(0, calc(var(--p) * (var(--n) + 5) - var(--k)), 1);
-  color: color-mix(in srgb, var(--aceso) calc(var(--v) * 100%), var(--apagado)); }
-.w--n { --aceso: var(--acento); }
 
 /* Cartões: spotlight pelo cursor (variáveis gravadas em Animacoes.astro) */
 .cartao { position: relative; overflow: hidden; background: var(--superficie); border: 1px solid var(--borda); border-radius: var(--raio);
@@ -34,14 +22,12 @@
 
 /* Modo timeline (CSS puro) */
 .tl .brilho { translate: 0 var(--y); animation: deriva linear both; animation-timeline: scroll(root); }
-.tl [data-prog] { animation: prog linear both; animation-timeline: view(); }
-.tl .manifesto__texto { animation-range: cover 18% cover 52%; }
 .tl .rv { animation: revelar linear both; animation-timeline: view();
   animation-range: entry calc(var(--i, 0) * 4%) entry calc(36% + var(--i, 0) * 4%);
   opacity: var(--r); translate: 0 calc((1 - var(--r)) * (1 - var(--r)) * 44px); }
 .tl .rv .preenche { transform: scaleX(calc(var(--pct) * var(--r))); }
 
-/* Modo fallback: IntersectionObserver revela, JS grava --p */
+/* Modo fallback: IntersectionObserver revela */
 .fb .rv { opacity: 0; translate: 0 30px; transition: opacity 600ms var(--ease-out) calc(var(--i, 0) * 70ms), translate 700ms var(--ease-out) calc(var(--i, 0) * 70ms); }
 .fb .rv.visivel { opacity: 1; translate: 0 0; }
 .fb .rv .preenche { transform: scaleX(0); transition: transform 900ms var(--ease-out) calc(var(--i, 0) * 70ms + 200ms); }
