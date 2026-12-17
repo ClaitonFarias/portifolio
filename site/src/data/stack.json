@@ -21,10 +21,6 @@
    "demandas": 16
   },
   {
-   "tecnologia": "Addon Studio",
-   "demandas": 15
-  },
-  {
    "tecnologia": "SQL Server",
    "demandas": 12
   },
@@ -39,6 +35,10 @@
   {
    "tecnologia": "POI",
    "demandas": 7
+  },
+  {
+   "tecnologia": "Addon Studio",
+   "demandas": 2
   },
   {
    "tecnologia": "jQuery",

@@ -27,6 +27,7 @@ ARQUIVO_EXCLUIR_CLIENTES = "excluir-clientes.local.json"
 ARQUIVO_OVERRIDES_DEVCENTER = "overrides-devcenter.local.json"
 # "cliente|demanda" -> "cliente|demanda" ou {"para": ..., "mesclar": bool}
 ARQUIVO_ALIASES_DEMANDAS = "aliases-demandas.local.json"
+ARQUIVO_OVERRIDES_STACK = "overrides-stack.local.json"
 
 PRIORIDADE_FONTE = {"clientes": 1, "deliveryservice": 2, "ideaprojects": 3, "devcenter": 4}
 TOKENS_BACKUP = {"old", "bkp", "backup", "bak", "copia", "copy", "antigo"}
@@ -459,9 +460,14 @@ class Estado:
             _alias_de_demanda(origem, self.aliases_demandas)[0]
             for origem, destino in self.aliases_demandas.items()
             if _alias_de_demanda(origem, self.aliases_demandas)[1]}
+        self.ajustes_stack = {
+            chave_demanda(*par.split("|", 1), self.aliases, self.aliases_demandas): ajuste
+            for par, ajuste in _ler_json(self.pasta / ARQUIVO_OVERRIDES_STACK, {}).items()}
         self._remover_excluidas_por_autoria()
         self._remover_clientes_excluidos()
         self._remover_descartadas_por_override()
+        for chave in self.ledger["demandas"]:
+            self.ajustar_tecnologias(chave)
 
     def motivo_cliente_excluido(self, cliente: str, pasta: Path) -> str | None:
         candidatos = (normalizar(cliente), normalizar(Path(pasta).name))
@@ -503,6 +509,15 @@ class Estado:
             info = self.nomes["demandas"].pop(chave, None)
             if info:
                 self.registrar_descarte("autoria", info["caminho"], MOTIVO_AUTORIA)
+
+    def ajustar_tecnologias(self, chave: str) -> None:
+        """Aplica o override local de stack depois da detecção; idempotente."""
+        ajuste = self.ajustes_stack.get(chave)
+        if not ajuste:
+            return
+        registro = self.ledger["demandas"][chave]
+        tecnologias = set(registro["tecnologias"]) | set(ajuste.get("adicionar", []))
+        registro["tecnologias"] = sorted(tecnologias - set(ajuste.get("remover", [])))
 
     def registrar_descarte(self, fonte: str, caminho, motivo: str) -> None:
         self.remover_descarte(fonte, caminho)
@@ -628,6 +643,7 @@ def _gravar_demanda(estado, chave, cliente, demanda, pasta, fonte, resultado) ->
         "relatorios": resultado["relatorios"], "tecnologias": resultado["tecnologias"],
         **{chave: resultado[chave] for chave in CHAVES_CONTAGENS_EXTRAS},
     }
+    estado.ajustar_tecnologias(chave)
     estado.nomes["clientes"].setdefault(hash_do_cliente, cliente)
     estado.nomes["demandas"][chave] = {"cliente": cliente, "demanda": demanda,
                                        "caminho": str(pasta)}

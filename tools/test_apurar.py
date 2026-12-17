@@ -913,3 +913,51 @@ class TestePacotesJava(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TesteOverridesDeStack(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
+        self.pasta = self.base / "cli" / "Gama"
+        escrever(self.pasta, "dbscripts/01.xml", "<a/>" + chr(10))
+        escrever(self.pasta, "A.java", "class A {}" + chr(10))
+
+    def _estado(self, overrides):
+        escrever(self.base / "dados", "overrides-stack.local.json", json.dumps(overrides))
+        return apurar.Estado(self.base / "dados")
+
+    def _tecnologias(self, estado):
+        (registro,) = estado.ledger["demandas"].values()
+        return registro["tecnologias"]
+
+    def test_remover_tira_tecnologia_detectada(self):
+        estado = self._estado({"Acme|Gama": {"remover": ["Addon Studio"]}})
+        apurar.incluir(estado, "Acme", "Gama", self.pasta, "clientes")
+        self.assertNotIn("Addon Studio", self._tecnologias(estado))
+
+    def test_adicionar_inclui_tecnologia_sem_duplicar(self):
+        estado = self._estado({"acme|gama": {"adicionar": ["Addon Studio", "Kotlin"]}})
+        apurar.incluir(estado, "Acme", "Gama", self.pasta, "clientes")
+        tecnologias = self._tecnologias(estado)
+        self.assertEqual(tecnologias.count("Addon Studio"), 1)
+        self.assertIn("Kotlin", tecnologias)
+
+    def test_ajuste_persiste_ao_recarregar_e_regerar(self):
+        estado = self._estado({"Acme|Gama": {"remover": ["Addon Studio"]}})
+        apurar.incluir(estado, "Acme", "Gama", self.pasta, "clientes")
+        estado.salvar()
+        apurar.incluir(estado, "Acme", "Gama", self.pasta, "clientes")
+        self.assertNotIn("Addon Studio", self._tecnologias(estado))
+        self.assertNotIn("Addon Studio", self._tecnologias(apurar.Estado(self.base / "dados")))
+
+    def test_ajuste_novo_vale_para_ledger_ja_gravado_ao_gerar(self):
+        estado = apurar.Estado(self.base / "dados")
+        apurar.incluir(estado, "Acme", "Gama", self.pasta, "clientes")
+        estado.salvar()
+        recarregado = self._estado({"Acme|Gama": {"remover": ["Addon Studio"]}})
+        self.assertNotIn("Addon Studio", self._tecnologias(recarregado))
+        apurar.gerar(recarregado, self.base / "saida")
+        stack = json.loads((self.base / "saida" / "stack.json").read_text(encoding="utf-8"))
+        self.assertNotIn("Addon Studio", [t["tecnologia"] for t in stack["tecnologias"]])
