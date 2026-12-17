@@ -1,5 +1,8 @@
 ---
 import '../styles/global.css';
+import '../styles/mockup.css';
+import '../styles/movimento.css';
+import '../styles/secoes.css';
 const { titulo, descricao } = Astro.props;
 const urlCanonica = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -20,10 +23,20 @@ const urlCanonica = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:url" content={urlCanonica} />
     <meta name="twitter:card" content="summary" />
     <link rel="icon" href={`${import.meta.env.BASE_URL}favicon.svg`} type="image/svg+xml" />
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      // js: habilita estados iniciais ocultos. tl: movimento por animation-timeline (CSS puro).
+      // fb: sem suporte a timeline, o JS leve de Animacoes.astro conduz o progresso.
+      (function () {
+        var c = document.documentElement.classList;
+        c.add('js');
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        c.add(CSS.supports('animation-timeline: view()') ? 'tl' : 'fb');
+      })();
+    </script>
   </head>
   <body>
     <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <div class="brilhos" aria-hidden="true"><i class="brilho brilho--a"></i><i class="brilho brilho--b"></i></div>
     <slot />
   </body>
 </html>
