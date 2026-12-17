@@ -1,15 +1,19 @@
 ---
-import HeroArte from './HeroArte.astro';
+import Mockup from './Mockup.astro';
 ---
-<section class="hero" aria-labelledby="titulo-hero">
-  <div>
+<section id="inicio" class="hero" aria-labelledby="titulo-hero">
+  <div class="cont hero__texto">
     <p class="sobretitulo">desenvolvimento sankhya</p>
-    <h1 id="titulo-hero">Claiton Farias</h1>
-    <p class="hero__cargo">Developer III</p>
+    <h1 id="titulo-hero">Claiton Farias<span class="hero__grad">Developer III</span></h1>
+    <p class="hero__sub">Back-end Java, objetos de banco, relatórios e dashboards no ERP Sankhya.</p>
     <ul class="hero__tempos" aria-label="Tempo de experiência">
       <li><b>8 anos</b> de Sankhya</li>
       <li><b>4 anos</b> na área técnica</li>
     </ul>
   </div>
-  <HeroArte />
+  <div class="cont">
+    <div class="mock-wrap" data-prog="0.05 0.5">
+      <Mockup />
+    </div>
+  </div>
 </section>

@@ -1,0 +1,75 @@
+---
+// Janela de IDE 100% genérica e fictícia: nada aqui vem de projeto real.
+// Realce de sintaxe à mão (k palavra-chave, t tipo, f função, s texto, c comentário, a anotação).
+const ABAS = ['Acao.java', 'proc_exemplo.sql', 'Relatorio.jrxml', 'Painel.xml'];
+const PAINEIS = [
+  `<span class="c">// Botão de ação: recalcula os registros selecionados</span>
+<span class="k">public class</span> <span class="t">AcaoRecalcular</span> <span class="k">implements</span> <span class="t">AcaoRotinaJava</span> {
+  <span class="a">@Override</span>
+  <span class="k">public void</span> <span class="f">doAction</span>(<span class="t">ContextoAcao</span> ctx) <span class="k">throws</span> <span class="t">Exception</span> {
+    <span class="t">JapeWrapper</span> dao = <span class="t">JapeFactory</span>.<span class="f">dao</span>(<span class="s">"Produto"</span>);
+    <span class="k">for</span> (<span class="t">Registro</span> linha : ctx.<span class="f">getLinhas</span>()) {
+      <span class="t">DynamicVO</span> vo = dao.<span class="f">findByPK</span>(linha.<span class="f">getCampo</span>(<span class="s">"CODPROD"</span>));
+      <span class="t">NativeSql</span>.<span class="f">executeUpdate</span>(<span class="s">"UPDATE ... WHERE CODPROD = :COD"</span>);
+    }
+    ctx.<span class="f">setMensagemRetorno</span>(<span class="s">"Concluído"</span>);
+  }
+}`,
+  `<span class="c">-- Procedure de exemplo (Oracle PL/SQL)</span>
+<span class="k">CREATE OR REPLACE PROCEDURE</span> <span class="f">proc_exemplo</span> (
+  p_codigo <span class="k">IN</span> <span class="t">NUMBER</span>
+) <span class="k">IS</span>
+  v_total <span class="t">NUMBER</span>;
+<span class="k">BEGIN</span>
+  <span class="k">SELECT COUNT</span>(*) <span class="k">INTO</span> v_total
+    <span class="k">FROM</span> TGFPRO
+   <span class="k">WHERE</span> ATIVO = <span class="s">'S'</span> <span class="k">AND</span> CODPROD = p_codigo;
+  <span class="k">IF</span> v_total = <span class="s">0</span> <span class="k">THEN</span>
+    <span class="f">RAISE_APPLICATION_ERROR</span>(-20001, <span class="s">'Registro inativo'</span>);
+  <span class="k">END IF</span>;
+<span class="k">END</span>;`,
+  `<span class="c">&lt;!-- Relatório JasperReports --&gt;</span>
+<span class="k">&lt;jasperReport</span> <span class="a">name</span>=<span class="s">"Relatorio"</span> <span class="a">pageWidth</span>=<span class="s">"595"</span><span class="k">&gt;</span>
+  <span class="k">&lt;queryString&gt;</span>
+    SELECT CODPROD, DESCRPROD FROM TGFPRO
+  <span class="k">&lt;/queryString&gt;</span>
+  <span class="k">&lt;detail&gt;</span>
+    <span class="k">&lt;band</span> <span class="a">height</span>=<span class="s">"20"</span><span class="k">&gt;</span>
+      <span class="k">&lt;textField&gt;</span>
+        <span class="k">&lt;textFieldExpression&gt;</span>$F{DESCRPROD}<span class="k">&lt;/textFieldExpression&gt;</span>
+      <span class="k">&lt;/textField&gt;</span>
+    <span class="k">&lt;/band&gt;</span>
+  <span class="k">&lt;/detail&gt;</span>
+<span class="k">&lt;/jasperReport&gt;</span>`,
+  `<span class="c">&lt;!-- Dashboard de BI --&gt;</span>
+<span class="k">&lt;dashboard</span> <span class="a">titulo</span>=<span class="s">"Painel"</span><span class="k">&gt;</span>
+  <span class="k">&lt;gadget</span> <span class="a">tipo</span>=<span class="s">"barras"</span> <span class="a">nome</span>=<span class="s">"Resumo"</span><span class="k">&gt;</span>
+    <span class="k">&lt;sql&gt;</span>
+      SELECT CAMPO, <span class="f">SUM</span>(VALOR) FROM TABELA GROUP BY CAMPO
+    <span class="k">&lt;/sql&gt;</span>
+    <span class="k">&lt;parametro</span> <span class="a">nome</span>=<span class="s">"PERIODO"</span> <span class="a">tipo</span>=<span class="s">"data"</span><span class="k">/&gt;</span>
+  <span class="k">&lt;/gadget&gt;</span>
+  <span class="k">&lt;gadget</span> <span class="a">tipo</span>=<span class="s">"tabela"</span> <span class="a">nome</span>=<span class="s">"Detalhe"</span><span class="k">/&gt;</span>
+<span class="k">&lt;/dashboard&gt;</span>`,
+];
+const ARVORE = ['Java', 'Objetos de Banco', 'Relatorios', 'Dashboards', 'Javascript'];
+---
+<div class="mock" aria-hidden="true">
+  <div class="mock__barra">
+    <i></i><i></i><i></i>
+    <span>workspace-sankhya</span>
+  </div>
+  <div class="mock__corpo">
+    <aside class="mock__lado">
+      <p>EXPLORADOR</p>
+      <ul>{ARVORE.map((n, k) => <li class:list={{ 'ativo': k === 0 }}><b>▸</b> {n}</li>)}</ul>
+    </aside>
+    <div class="mock__main">
+      <div class="mock__abas">{ABAS.map((a, k) => <span class="aba" style={`--k:${k}`}>{a}</span>)}</div>
+      <div class="mock__paineis">
+        {PAINEIS.map((html, k) => <pre class="painel" style={`--k:${k}`} set:html={html} />)}
+      </div>
+    </div>
+  </div>
+  <div class="mock__status"><span>● pronto</span><span>UTF-8</span><span>Java 8</span><span class="status__fim">Ln 9, Col 5</span></div>
+</div>
