@@ -21,7 +21,7 @@
 }
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; background: var(--fundo); }
-body { margin: 0; font: 1rem/1.6 var(--sans); color: var(--texto); background: var(--fundo); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { margin: 0; font: 1rem/1.6 var(--sans); color: var(--texto); -webkit-font-smoothing: antialiased; overflow-x: clip; }
 /* Pontilhado recessivo: fixo, fora do fluxo, esmaece para baixo */
 body::before {
   content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -31,9 +31,9 @@ body::before {
 }
 /* Brilhos grandes de fundo: parallax em movimento.css */
 .brilhos { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.brilho { position: absolute; border-radius: 50%; filter: blur(70px); will-change: transform; }
-.brilho--a { width: 60rem; height: 38rem; right: -14rem; top: -10rem; background: radial-gradient(closest-side, rgb(94 234 212 / .17), transparent); }
-.brilho--b { width: 52rem; height: 44rem; left: -16rem; top: 28rem; background: radial-gradient(closest-side, rgb(139 108 246 / .17), transparent); }
+.brilho { position: absolute; border-radius: 50%; }
+.brilho--a { width: 60rem; height: 38rem; right: -14rem; top: -10rem; background: radial-gradient(closest-side, rgb(94 234 212 / .22), transparent); }
+.brilho--b { width: 52rem; height: 44rem; left: -16rem; top: 28rem; background: radial-gradient(closest-side, rgb(139 108 246 / .22), transparent); }
 a { color: var(--acento); }
 :focus-visible { outline: 2px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
 h1, h2, h3, p { margin: 0; }
