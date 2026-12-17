@@ -3,13 +3,23 @@ import { lerStats, formatarNumero } from '../lib/dados.js';
 import stats from '../data/stats.json';
 const s = lerStats(stats);
 const fmt = formatarNumero;
-const frase = `8 anos de Sankhya. 4 na área técnica. ${fmt(s.demandas)} demandas para ${fmt(s.clientes)} clientes. ${fmt(s.classesJava)} classes Java, ${fmt(s.procedures)} procedures, ${fmt(s.dashboards)} dashboards.`;
-const palavras = frase.split(' ');
+const blocos = [
+  ['tempo', '8 anos de Sankhya. 4 na área técnica.'],
+  ['atendimento', `${fmt(s.demandas)} demandas para ${fmt(s.clientes)} clientes.`],
+  ['entregas', `${fmt(s.classesJava)} classes Java, ${fmt(s.procedures)} procedures, ${fmt(s.dashboards)} dashboards.`],
+].map(([rotulo, frase]) => ({ rotulo, palavras: frase.split(' ') }));
+const total = blocos.reduce((soma, b) => soma + b.palavras.length, 0);
+let k = 0;
 ---
 <section id="manifesto" class="sec manifesto" aria-label="Resumo em números">
   <div class="cont">
-    <p class="manifesto__texto" data-prog="0.18 0.52" style={`--n:${palavras.length}`}>
-      {palavras.map((p, k) => <><span class:list={['w', { 'w--n': /\d/.test(p) }]} style={`--k:${k}`}>{p}</span>{' '}</>)}
-    </p>
+    <div class="manifesto__texto" data-prog="0.18 0.52" style={`--n:${total}`}>
+      {blocos.map((b) => (
+        <p class="manifesto__bloco">
+          <span class="manifesto__rotulo" aria-hidden="true">{`// ${b.rotulo}`}</span>
+          {b.palavras.map((p) => <><span class:list={['w', { 'w--n': /\d/.test(p) }]} style={`--k:${k++}`}>{p}</span>{/\d/.test(p) ? ' ' : ' '}</>)}
+        </p>
+      ))}
+    </div>
   </div>
 </section>

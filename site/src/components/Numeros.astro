@@ -3,35 +3,40 @@ import { lerStats, formatarNumero } from '../lib/dados.js';
 import Icone from './Icone.astro';
 import stats from '../data/stats.json';
 const s = lerStats(stats);
-// [rótulo, valor, categoria, colunas, linhas, destaque, ícone]
-const cartoes: [string, number, string, number, number, boolean, string][] = [
-  ['Classes Java', s.classesJava, 'back-end', 6, 2, true, 'classe'],
-  ['Clientes atendidos', s.clientes, 'atendimento', 3, 1, false, 'clientes'],
-  ['Demandas', s.demandas, 'atendimento', 3, 1, false, 'demandas'],
-  ['Relatórios', s.relatorios, 'relatórios', 3, 1, false, 'relatorio'],
-  ['Dashboards', s.dashboards, 'bi', 3, 1, false, 'dashboard'],
-  ['Procedures', s.procedures, 'banco', 3, 1, false, 'procedure'],
-  ['Funções', s.funcoes, 'banco', 3, 1, false, 'funcao'],
-  ['Triggers', s.triggers, 'banco', 3, 1, false, 'trigger'],
-  ['Views', s.views, 'banco', 3, 1, false, 'view'],
-  ['Arquivos JavaScript', s.arquivosJs, 'front-end', 6, 1, false, 'js'],
-  ['Arquivos HTML / JSP', s.arquivosHtml, 'front-end', 6, 1, false, 'html'],
+const destaques: [string, number, string][] = [
+  ['Clientes atendidos', s.clientes, 'clientes'],
+  ['Demandas', s.demandas, 'demandas'],
 ];
+const tipos = ([
+  ['Classes Java', s.classesJava, 'classe'], ['Relatórios', s.relatorios, 'relatorio'], ['Arquivos JavaScript', s.arquivosJs, 'js'],
+  ['Procedures', s.procedures, 'procedure'], ['Views', s.views, 'view'], ['Funções', s.funcoes, 'funcao'],
+  ['Triggers', s.triggers, 'trigger'], ['Arquivos HTML / JSP', s.arquivosHtml, 'html'], ['Dashboards', s.dashboards, 'dashboard'],
+] as [string, number, string][]).sort((a, b) => b[1] - a[1]);
+const maior = Math.max(1, ...tipos.map(([, v]) => v));
 ---
 <section id="numeros" class="sec sec--a" aria-labelledby="titulo-numeros">
   <div class="cont">
     <div class="cabeca rv">
       <p class="sobretitulo">numeros</p>
       <h2 id="titulo-numeros">Experiência medida</h2>
-      <p class="intro">Totais apurados dos projetos entregues</p>
+      <p class="intro">Totais apurados dos projetos entregues. As barras comparam cada tipo de entrega com o mais frequente.</p>
     </div>
-    <ul class="bento">
-      {cartoes.map(([rotulo, valor, categoria, col, lin, destaque, icone], i) => (
-        <li class:list={['cartao', 'rv', 'num-cartao', { 'cartao--destaque': destaque }]} style={`--col:${col};--lin:${lin};--col-m:${destaque || col === 6 ? 2 : 1};--i:${i % 4}`}>
+    <ul class="destaques">
+      {destaques.map(([rotulo, valor, icone], i) => (
+        <li class="cartao cartao--destaque rv" style={`--i:${i}`}>
           <Icone nome={icone} />
-          <div class="cartao__cat">{categoria}</div>
           <div class="numero" data-contador={valor}>{formatarNumero(valor)}</div>
           <div class="rotulo">{rotulo}</div>
+        </li>
+      ))}
+    </ul>
+    <ul class="bento">
+      {tipos.map(([rotulo, valor, icone], i) => (
+        <li class="cartao num-cartao rv" style={`--i:${i % 3}`}>
+          <Icone nome={icone} />
+          <div class="numero" data-contador={valor}>{formatarNumero(valor)}</div>
+          <div class="rotulo">{rotulo}</div>
+          <div class="barra__trilho" aria-hidden="true"><div class="barra__preenchimento preenche" style={`--pct:${valor / maior}`}></div></div>
         </li>
       ))}
     </ul>
