@@ -1,0 +1,35 @@
+---
+import { lerStats, formatarNumero } from '../lib/dados.js';
+import Icone from './Icone.astro';
+import stats from '../data/stats.json';
+const s = lerStats(stats);
+// [rótulo, valor, categoria, colunas, linhas, destaque, ícone]
+const cartoes: [string, number, string, number, number, boolean, string][] = [
+  ['Classes Java', s.classesJava, 'back-end', 6, 2, true, 'classe'],
+  ['Clientes atendidos', s.clientes, 'atendimento', 3, 1, false, 'clientes'],
+  ['Demandas', s.demandas, 'atendimento', 3, 1, false, 'demandas'],
+  ['Relatórios', s.relatorios, 'relatórios', 3, 1, false, 'relatorio'],
+  ['Dashboards', s.dashboards, 'bi', 3, 1, false, 'dashboard'],
+  ['Procedures', s.procedures, 'banco', 3, 1, false, 'procedure'],
+  ['Funções', s.funcoes, 'banco', 3, 1, false, 'funcao'],
+  ['Triggers', s.triggers, 'banco', 3, 1, false, 'trigger'],
+  ['Views', s.views, 'banco', 3, 1, false, 'view'],
+  ['Arquivos JavaScript', s.arquivosJs, 'front-end', 6, 1, false, 'js'],
+  ['Arquivos HTML / JSP', s.arquivosHtml, 'front-end', 6, 1, false, 'html'],
+];
+---
+<section id="numeros" class="revelar" aria-labelledby="titulo-numeros">
+  <p class="sobretitulo">numeros</p>
+  <h2 id="titulo-numeros">Experiência medida</h2>
+  <p class="intro">Totais apurados dos projetos entregues</p>
+  <ul class="bento">
+    {cartoes.map(([rotulo, valor, categoria, col, lin, destaque, icone]) => (
+      <li class:list={['cartao', { 'cartao--destaque': destaque }]} style={`--col:${col};--lin:${lin};--col-m:${destaque || col === 6 ? 2 : 1}`}>
+        <Icone nome={icone} />
+        <div class="cartao__cat">{categoria}</div>
+        <div class="numero" data-contador={valor}>{formatarNumero(valor)}</div>
+        <div class="rotulo">{rotulo}</div>
+      </li>
+    ))}
+  </ul>
+</section>

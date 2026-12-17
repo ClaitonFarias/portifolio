@@ -1,0 +1,15 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const itens = [
+  ['numeros', 'Números'], ['entregas', 'Entregas'], ['stack', 'Stack'],
+  ['experiencia', 'Experiência'],
+];
+---
+<header class="nav">
+  <div class="nav__dentro">
+    <a class="nav__marca" href={`${base}/`}>claiton.farias</a>
+    <nav aria-label="Principal">
+      <ul>{itens.map(([id, rotulo]) => <li><a href={`#${id}`}>{rotulo}</a></li>)}</ul>
+    </nav>
+  </div>
+</header>

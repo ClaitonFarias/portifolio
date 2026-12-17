@@ -1,0 +1,9 @@
+---
+// Ponto de extensão: adicione itens em src/data/links.json para exibir links aqui.
+import links from '../data/links.json';
+const lista = (Array.isArray(links) ? links : []) as { rotulo: string; url: string }[];
+---
+<footer class="rodape">
+  {lista.length > 0 && <ul>{lista.map((l) => <li><a href={l.url} rel="noopener">{l.rotulo}</a></li>)}</ul>}
+  <p>Claiton Farias · Valores estimados a partir de projetos entregues.</p>
+</footer>

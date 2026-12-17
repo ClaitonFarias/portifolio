@@ -1,0 +1,29 @@
+---
+import { lerStats, formatarNumero } from '../lib/dados.js';
+import Icone from './Icone.astro';
+import stats from '../data/stats.json';
+const s = lerStats(stats);
+const tipos = [
+  ['Classes Java', s.classesJava, 'classe'], ['Relatórios', s.relatorios, 'relatorio'], ['Arquivos JavaScript', s.arquivosJs, 'js'],
+  ['Procedures', s.procedures, 'procedure'], ['Views', s.views, 'view'], ['Funções', s.funcoes, 'funcao'],
+  ['Triggers', s.triggers, 'trigger'], ['Arquivos HTML / JSP', s.arquivosHtml, 'html'], ['Dashboards', s.dashboards, 'dashboard'],
+].sort((a, b) => (b[1] as number) - (a[1] as number)) as [string, number, string][];
+// Larguras (12 colunas) por posição no ranking: o maior ganha destaque.
+const LARGURAS = [6, 3, 3, 4, 4, 4, 4, 4, 4];
+const maior = Math.max(1, ...tipos.map(([, v]) => v));
+---
+<section id="entregas" class="revelar" aria-labelledby="titulo-entregas">
+  <p class="sobretitulo">entregas</p>
+  <h2 id="titulo-entregas">Entregas por tipo</h2>
+  <p class="intro">Quantidade de objetos entregues, em proporção ao tipo mais frequente.</p>
+  <ul class="bento">
+    {tipos.map(([nome, valor, icone], i) => (
+      <li class="cartao" style={`--col:${LARGURAS[i]};--col-m:${i === 0 ? 2 : 1}`}>
+        <Icone nome={icone} />
+        <div class="rotulo">{nome}</div>
+        <div class="numero">{formatarNumero(valor)}</div>
+        <div class="barra__trilho" role="img" aria-label={`${nome}: ${formatarNumero(valor)}`}><div class="barra__preenchimento" style={`--pct:${valor / maior};--i:${i}`}></div></div>
+      </li>
+    ))}
+  </ul>
+</section>

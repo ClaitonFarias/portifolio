@@ -1,0 +1,48 @@
+<script>
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const DURACAO_MS = 1100;
+  const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
+  const formatar = new Intl.NumberFormat('pt-BR');
+
+  function contar(el: HTMLElement) {
+    const alvo = Number(el.dataset.contador);
+    if (!alvo) return;
+    const inicio = performance.now();
+    const passo = (agora: number) => {
+      const t = Math.min(1, (agora - inicio) / DURACAO_MS);
+      el.textContent = formatar.format(Math.round(alvo * easeOut(t)));
+      if (t < 1) requestAnimationFrame(passo);
+    };
+    requestAnimationFrame(passo);
+  }
+
+  const alvos = document.querySelectorAll<HTMLElement>('.revelar');
+  if (reduzir || !('IntersectionObserver' in window)) {
+    alvos.forEach((a) => a.classList.add('visivel'));
+  } else {
+    // Valor final já está no HTML (sem JS fica correto); zera só ao entrar em cena.
+    const obs = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('visivel');
+        e.target.querySelectorAll<HTMLElement>('[data-contador]').forEach(contar);
+        obs.unobserve(e.target);
+      }
+    }, { threshold: 0.15 });
+    alvos.forEach((a) => {
+      a.querySelectorAll<HTMLElement>('[data-contador]').forEach((c) => (c.textContent = '0'));
+      obs.observe(a);
+    });
+  }
+
+  // Spotlight: posição do cursor em variáveis CSS só do cartão sob o ponteiro.
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduzir) {
+    document.addEventListener('pointermove', (e) => {
+      const cartao = (e.target as HTMLElement).closest<HTMLElement>('.cartao');
+      if (!cartao) return;
+      const r = cartao.getBoundingClientRect();
+      cartao.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      cartao.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
+  }
+</script>

@@ -1,0 +1,21 @@
+---
+import { lerStack, rotuloDemandas } from '../lib/dados.js';
+import stack from '../data/stack.json';
+const { tecnologias } = lerStack(stack);
+const maior = Math.max(1, ...tecnologias.map((t) => t.demandas));
+---
+<section id="stack" class="revelar" aria-labelledby="titulo-stack">
+  <p class="sobretitulo">stack</p>
+  <h2 id="titulo-stack">Tecnologias em uso</h2>
+  <p class="intro">Apurada a partir dos projetos: quantidade de demandas que usam cada tecnologia.</p>
+  {tecnologias.length === 0 ? <p class="nota">Sem dados de stack ainda.</p> : (
+    <ul class="barras">
+      {tecnologias.map((t, i) => (
+        <li>
+          <div class="barra__topo"><span>{t.tecnologia}</span><span>{rotuloDemandas(t.demandas)}</span></div>
+          <div class="barra__trilho" role="img" aria-label={`${t.tecnologia}: ${rotuloDemandas(t.demandas)}`}><div class="barra__preenchimento" style={`--pct:${t.demandas / maior};--i:${i}`}></div></div>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

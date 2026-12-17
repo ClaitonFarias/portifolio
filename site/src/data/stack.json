@@ -1,0 +1,48 @@
+{
+ "tecnologias": [
+  {
+   "tecnologia": "JAPE",
+   "demandas": 80
+  },
+  {
+   "tecnologia": "JasperReports",
+   "demandas": 66
+  },
+  {
+   "tecnologia": "NativeSql",
+   "demandas": 61
+  },
+  {
+   "tecnologia": "Oracle PL/SQL",
+   "demandas": 40
+  },
+  {
+   "tecnologia": "AngularJS",
+   "demandas": 16
+  },
+  {
+   "tecnologia": "SQL Server",
+   "demandas": 12
+  },
+  {
+   "tecnologia": "Gradle",
+   "demandas": 11
+  },
+  {
+   "tecnologia": "Gson",
+   "demandas": 8
+  },
+  {
+   "tecnologia": "POI",
+   "demandas": 7
+  },
+  {
+   "tecnologia": "jQuery",
+   "demandas": 2
+  },
+  {
+   "tecnologia": "Addon Studio",
+   "demandas": 1
+  }
+ ]
+}
