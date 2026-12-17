@@ -26,7 +26,6 @@
 .mock__barra i:nth-child(1) { background: #ff6b6b; }
 .mock__barra i:nth-child(2) { background: #ffcb6b; }
 .mock__barra i:nth-child(3) { background: #5eead4; }
-.mock__barra span { margin-inline: auto; transform: translateX(-1.6rem); }
 .mock__corpo { display: grid; grid-template-columns: 12.5rem 1fr; }
 .mock__lado { padding: 1rem .6rem; border-right: 1px solid var(--borda); background: #0a0d13; color: #8b96a5; }
 .mock__lado p { font-size: .66rem; letter-spacing: .12em; margin: 0 0 .7rem .5rem; }
@@ -48,6 +47,5 @@
   .mock__lado, .status__fim { display: none; }
   .mock__corpo { grid-template-columns: 1fr; }
   .painel { padding: .8rem; min-height: 12.5rem; }
-  .mock__barra span { transform: none; }
   .mock__status { gap: .8rem; }
 }
