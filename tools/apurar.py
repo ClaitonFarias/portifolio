@@ -129,7 +129,7 @@ TECNOLOGIAS_POR_TIPO = {
     "java": {
         "JAPE": re.compile(r"br\.com\.sankhya\.jape"),
         "NativeSql": re.compile(r"\bNativeSql\b"),
-        "Addon Studio": re.compile(r"br\.com\.sankhya\.studio"),
+        "Addon Studio": re.compile(r"^\s*import\s+br\.com\.sankhya\.(?:studio|devcenter)\.", re.M),
         "JasperReports": re.compile(r"net\.sf\.jasperreports"),
         "POI": re.compile(r"org\.apache\.poi"),
         "Gson": re.compile(r"com\.google\.gson"),
@@ -150,6 +150,13 @@ TECNOLOGIAS_FRONT = {
     "jQuery": re.compile(r"jquery|\$\(\s*(?:document|['\"#.])", I),
 }
 TIPOS_FRONT = ("js", "html")
+# 'br.com.sankhya.extensions' sozinho não prova addon: o módulo Java tradicional também o usa
+ADDON_STUDIO = "Addon Studio"
+PASTAS_ADDON = {"datadictionary", "dbscripts"}
+REGEX_ANOTACAO_ADDON = re.compile(r"@(?:ActionButton|Listener|Callback|BusinessRule|Job|BotaoAcao)\b")
+REGEX_IMPORT_SANKHYA = re.compile(r"^\s*import\s+br\.com\.sankhya\.", re.M)
+REGEX_BUILD_ADDON = re.compile(r"sankhya-addon|br\.com\.sankhya\.(?:studio|devcenter)|SankhyaPlugin"
+                               r"|sankhyaw-gradle")
 
 
 def _sem_acento_minusculo(texto: str) -> str:
@@ -241,7 +248,11 @@ def _tecnologias_do_arquivo(tipo: str, texto: str) -> set[str]:
     padroes = dict(TECNOLOGIAS_POR_TIPO.get(tipo, {}))
     if tipo in TIPOS_FRONT:
         padroes.update(TECNOLOGIAS_FRONT)
-    return {nome for nome, regex in padroes.items() if regex.search(texto)}
+    achadas = {nome for nome, regex in padroes.items() if regex.search(texto)}
+    if (tipo == "java" and REGEX_ANOTACAO_ADDON.search(texto)
+            and REGEX_IMPORT_SANKHYA.search(texto)):
+        achadas.add(ADDON_STUDIO)
+    return achadas
 
 
 def _caminho_longo(pasta: Path) -> str:
@@ -310,8 +321,12 @@ def varrer_demanda(pasta: Path, *pastas_extras: Path) -> dict:
     hashes_dashboard = set()
     arquivos = (a for p in (pasta, *pastas_extras) for a in _arquivos_da_demanda(Path(p)))
     for caminho, em_dashboard, pastas_relativas in arquivos:
+        if PASTAS_ADDON & {normalizar(p) for p in pastas_relativas}:
+            tecnologias.add(ADDON_STUDIO)
         if caminho.name.lower() in ARQUIVOS_DE_BUILD:
             tecnologias.add(ARQUIVOS_DE_BUILD[caminho.name.lower()])
+            if REGEX_BUILD_ADDON.search(caminho.read_text(encoding="utf-8", errors="replace")):
+                tecnologias.add(ADDON_STUDIO)
             continue
         tipo = _tipo_do_arquivo(caminho)
         eh_dashboard = em_dashboard and caminho.suffix.lower() in EXTENSOES_DASHBOARD

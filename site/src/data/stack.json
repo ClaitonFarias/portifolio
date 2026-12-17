@@ -21,6 +21,10 @@
    "demandas": 16
   },
   {
+   "tecnologia": "Addon Studio",
+   "demandas": 15
+  },
+  {
    "tecnologia": "SQL Server",
    "demandas": 12
   },
@@ -39,10 +43,6 @@
   {
    "tecnologia": "jQuery",
    "demandas": 2
-  },
-  {
-   "tecnologia": "Addon Studio",
-   "demandas": 1
   }
  ]
 }

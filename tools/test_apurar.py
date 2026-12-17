@@ -143,6 +143,69 @@ class TesteStack(unittest.TestCase):
         self.assertEqual(t, sorted(t))
 
 
+class TesteAddonStudio(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.base = Path(self.tmp.name)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def tecnologias(self):
+        return apurar.varrer_demanda(self.base)["tecnologias"]
+
+    def test_pasta_datadictionary_ou_dbscripts_indica_addon(self):
+        for pasta in ["src/main/resources/datadictionary", "dbscripts"]:
+            with self.subTest(pasta=pasta):
+                escrever(self.base, pasta + "/01.xml", "<a/>\n")
+                self.assertIn("Addon Studio", self.tecnologias())
+                (self.base / pasta / "01.xml").unlink()
+
+    def test_datadictionary_dentro_de_build_nao_conta(self):
+        escrever(self.base, "build/dist/datadictionary/01.xml", "<a/>\n")
+        self.assertNotIn("Addon Studio", self.tecnologias())
+
+    def test_import_do_studio_ou_devcenter_indica_addon(self):
+        for importacao in ["br.com.sankhya.studio.annotations.Job",
+                           "br.com.sankhya.devcenter.sankhyaw.services.boot.BotaoAcao"]:
+            with self.subTest(importacao=importacao):
+                escrever(self.base, "A.java", f"import {importacao};\nclass A {{}}\n")
+                self.assertIn("Addon Studio", self.tecnologias())
+
+    def test_anotacao_de_addon_com_import_sankhya_indica_addon(self):
+        escrever(self.base, "A.java",
+                 "import br.com.sankhya.extensions.actionbutton.ContextoAcao;\n"
+                 "@ActionButton(name = \"x\")\nclass A {}\n")
+        self.assertIn("Addon Studio", self.tecnologias())
+
+    def test_anotacao_sem_import_sankhya_nao_conta(self):
+        escrever(self.base, "A.java", "import org.quartz.Job;\n@Job\nclass A {}\n")
+        self.assertNotIn("Addon Studio", self.tecnologias())
+
+    def test_modulo_java_tradicional_nao_e_addon(self):
+        escrever(self.base, "A.java",
+                 "import br.com.sankhya.jape.core.JapeSession;\n"
+                 "import br.com.sankhya.extensions.actionbutton.AcaoRotinaJava;\n"
+                 "class A implements AcaoRotinaJava {}\n")
+        self.assertNotIn("Addon Studio", self.tecnologias())
+
+    def test_build_gradle_com_plugin_de_addon_indica_addon(self):
+        for arquivo, conteudo in [
+                ("build.gradle.kts", "apply<br.com.sankhya.devcenter.SankhyaPlugin>()\n"),
+                ("build.gradle", "classpath 'br.com.sankhya.studio:plugin:1'\n"),
+                ("build.gradle", "id 'sankhya-addon' version '1'\n")]:
+            with self.subTest(conteudo=conteudo):
+                escrever(self.base, arquivo, conteudo)
+                t = self.tecnologias()
+                self.assertIn("Addon Studio", t)
+                self.assertIn("Gradle", t)
+                (self.base / arquivo).unlink()
+
+    def test_build_gradle_comum_nao_e_addon(self):
+        escrever(self.base, "build.gradle", "apply plugin: 'java'\n")
+        self.assertNotIn("Addon Studio", self.tecnologias())
+
+
 class TesteDescoberta(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()
