@@ -49,6 +49,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__texto > *, .hero__rolar::after { animation: none; }
+  .hero__texto > * { animation: none; }
   .cartao, .cartao::before, .nav, .nav__dentro { transition: none; }
 }
