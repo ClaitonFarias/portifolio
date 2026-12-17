@@ -39,14 +39,3 @@
   .ranking .cartao--topo { grid-column: span 4; }
 }
 .nota { color: var(--suave); font-size: .9rem; }
-
-/* Experiência: linha com ponto e cartão largo */
-.linha { position: relative; padding-left: 2.5rem; }
-.linha::before { content: ''; position: absolute; left: .6rem; top: .5rem; bottom: 0; width: 1px; background: linear-gradient(var(--acento), var(--borda) 85%, transparent); }
-.linha > li { position: relative; }
-.linha__ponto { position: absolute; left: calc(-2.5rem + .6rem - 6px); top: 1.5rem; width: 13px; height: 13px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 5px rgb(94 234 212 / .16), 0 0 24px rgb(94 234 212 / .6); }
-.linha__cartao { padding: clamp(1.5rem, 4vw, 2.75rem); display: grid; gap: .5rem 3rem; }
-@media (min-width: 56rem) { .linha__cartao { grid-template-columns: minmax(12rem, 18rem) 1fr; } .linha time { grid-row: span 2; } }
-.linha time { font-family: var(--mono); color: var(--acento); font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
-.linha h3 { font-size: clamp(1.7rem, 4vw, 2.8rem); letter-spacing: -.03em; line-height: 1.05; }
-.linha p { color: var(--suave); font-size: 1.05rem; }

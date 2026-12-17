@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { lerStats, lerStack, lerLista, formatarNumero, rotuloDemandas } from './dados.js';
+import { lerStats, lerStack, formatarNumero, rotuloDemandas } from './dados.js';
 
 test('lerStats tolera campos ausentes', () => {
   const s = lerStats({ clientes: 3, procedures: 7 });
@@ -31,11 +31,6 @@ test('lerStats tolera entrada nula e valores inválidos', () => {
 test('lerStack ordena por demandas desc e descarta itens inválidos', () => {
   const r = lerStack({ tecnologias: [{ tecnologia: 'A', demandas: 1 }, { tecnologia: 'B', demandas: 5 }, { demandas: 9 }] });
   assert.deepEqual(r.tecnologias.map((t) => t.tecnologia), ['B', 'A']);
-});
-
-test('lerLista devolve itens ou lista vazia', () => {
-  assert.deepEqual(lerLista({}).itens, []);
-  assert.deepEqual(lerLista({ itens: [1] }).itens, [1]);
 });
 
 test('formatarNumero usa separador pt-BR', () => {

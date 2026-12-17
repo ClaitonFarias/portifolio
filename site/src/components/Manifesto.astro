@@ -4,9 +4,9 @@ import stats from '../data/stats.json';
 const s = lerStats(stats);
 const fmt = formatarNumero;
 const blocos = [
-  ['tempo', '8 anos de Sankhya. 4 na área técnica.'],
-  ['atendimento', `${fmt(s.demandas)} demandas para ${fmt(s.clientes)} clientes.`],
-  ['entregas', `${fmt(s.classesJava)} classes Java, ${fmt(s.procedures)} procedures, ${fmt(s.dashboards)} dashboards.`],
+  ['Tempo', '8 anos de Sankhya. 4 na área técnica.'],
+  ['Atendimento', `${fmt(s.demandas)} demandas para ${fmt(s.clientes)} clientes.`],
+  ['Entregas', `${fmt(s.classesJava)} classes Java, ${fmt(s.procedures)} procedures, ${fmt(s.dashboards)} dashboards.`],
 ].map(([rotulo, frase]) => ({ rotulo, palavras: frase.split(' ') }));
 const total = blocos.reduce((soma, b) => soma + b.palavras.length, 0);
 let k = 0;
@@ -16,7 +16,7 @@ let k = 0;
     <div class="manifesto__texto" data-prog="0.18 0.52" style={`--n:${total}`}>
       {blocos.map((b) => (
         <p class="manifesto__bloco">
-          <span class="manifesto__rotulo" aria-hidden="true">{`// ${b.rotulo}`}</span>
+          <span class="manifesto__rotulo" aria-hidden="true">{b.rotulo}</span>
           {b.palavras.map((p) => <><span class:list={['w', { 'w--n': /\d/.test(p) }]} style={`--k:${k++}`}>{p}</span>{/\d/.test(p) ? ' ' : ' '}</>)}
         </p>
       ))}

@@ -32,15 +32,10 @@ Só quantidades de objetos, nenhuma linha de código.
 ```
 Nº de demandas que usam a tecnologia. O site ordena do maior para o menor.
 
-## timeline.json (manual)
-```json
-{ "itens": [ { "periodo": "2020 – 2022", "titulo": "…", "descricao": "…" } ] }
-```
-
 ## Projetos em destaque (removido)
 A seção foi retirada por não ter conteúdo definido. Para reativar: criar `src/data/projetos.json`
 (`{ "itens": [ { "titulo": "…", "descricao": "…", "tags": ["…"] } ] }`), um componente `Projetos.astro`
-(modelo: `Timeline.astro`, lendo com `lerLista`), incluí-lo em `pages/index.astro` e adicionar
+(modelo: `Stack.astro`), incluí-lo em `pages/index.astro` e adicionar
 `['projetos', 'Projetos']` em `components/Nav.astro`.
 
 ## links.json (ponto de extensão)

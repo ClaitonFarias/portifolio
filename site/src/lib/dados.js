@@ -19,12 +19,6 @@ export function lerStack(bruto) {
   return { tecnologias };
 }
 
-export function lerLista(bruto) {
-  return {
-    itens: Array.isArray(bruto?.itens) ? bruto.itens : [],
-  };
-}
-
 export const formatarNumero = (n) => new Intl.NumberFormat('pt-BR').format(n);
 
 export const rotuloDemandas = (n) => `${formatarNumero(n)} ${n === 1 ? 'demanda' : 'demandas'}`;

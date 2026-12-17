@@ -66,12 +66,10 @@ ul, ol { list-style: none; padding: 0; margin: 0; }
 .sec + .sec { border-top: 1px solid var(--borda); }
 .sec--a { background: linear-gradient(180deg, rgb(94 234 212 / .05), transparent 55%); }
 .sec--b { background: radial-gradient(70rem 30rem at 85% 0%, rgb(139 108 246 / .10), transparent 70%); }
-.sec--c { background: linear-gradient(0deg, rgb(94 234 212 / .06), transparent 60%); }
-.cabeca { display: grid; gap: .5rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); max-width: 46rem; }
+.cabeca { display: grid; gap: .85rem; margin-bottom: clamp(2rem, 5vw, 3.5rem); max-width: 60rem; }
 h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); line-height: 1.05; letter-spacing: -.035em; }
-.sobretitulo { font-family: var(--mono); color: var(--acento); font-size: .85rem; letter-spacing: .02em; }
-.sobretitulo::before { content: '// '; color: var(--acento-2); }
-.intro { color: var(--suave); font-size: 1.05rem; max-width: 40rem; }
+.sobretitulo { font-family: var(--mono); color: var(--acento); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; }
+.intro { color: var(--suave); font-size: 1.05rem; text-wrap: balance; }
 
 .rodape { border-top: 1px solid var(--borda); color: var(--suave); font-family: var(--mono); font-size: .8rem; }
 .rodape .cont { padding-block: 2rem 2.75rem; }
