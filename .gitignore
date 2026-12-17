@@ -1,0 +1,6 @@
+# dados/ é local: ledger, nomes de cliente/demanda e relatórios nunca vão ao repositório
+dados/*
+!dados/README.md
+.worktrees/
+node_modules/
+__pycache__/
