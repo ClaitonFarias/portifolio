@@ -18,18 +18,22 @@ const cartoes: [string, number, string, number, number, boolean, string][] = [
   ['Arquivos HTML / JSP', s.arquivosHtml, 'front-end', 6, 1, false, 'html'],
 ];
 ---
-<section id="numeros" class="revelar" aria-labelledby="titulo-numeros">
-  <p class="sobretitulo">numeros</p>
-  <h2 id="titulo-numeros">Experiência medida</h2>
-  <p class="intro">Totais apurados dos projetos entregues</p>
-  <ul class="bento">
-    {cartoes.map(([rotulo, valor, categoria, col, lin, destaque, icone]) => (
-      <li class:list={['cartao', { 'cartao--destaque': destaque }]} style={`--col:${col};--lin:${lin};--col-m:${destaque || col === 6 ? 2 : 1}`}>
-        <Icone nome={icone} />
-        <div class="cartao__cat">{categoria}</div>
-        <div class="numero" data-contador={valor}>{formatarNumero(valor)}</div>
-        <div class="rotulo">{rotulo}</div>
-      </li>
-    ))}
-  </ul>
+<section id="numeros" class="sec sec--a" aria-labelledby="titulo-numeros">
+  <div class="cont">
+    <div class="cabeca rv">
+      <p class="sobretitulo">numeros</p>
+      <h2 id="titulo-numeros">Experiência medida</h2>
+      <p class="intro">Totais apurados dos projetos entregues</p>
+    </div>
+    <ul class="bento">
+      {cartoes.map(([rotulo, valor, categoria, col, lin, destaque, icone], i) => (
+        <li class:list={['cartao', 'rv', 'num-cartao', { 'cartao--destaque': destaque }]} style={`--col:${col};--lin:${lin};--col-m:${destaque || col === 6 ? 2 : 1};--i:${i % 4}`}>
+          <Icone nome={icone} />
+          <div class="cartao__cat">{categoria}</div>
+          <div class="numero" data-contador={valor}>{formatarNumero(valor)}</div>
+          <div class="rotulo">{rotulo}</div>
+        </li>
+      ))}
+    </ul>
+  </div>
 </section>

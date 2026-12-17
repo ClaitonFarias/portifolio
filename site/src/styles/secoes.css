@@ -1,0 +1,57 @@
+/* Ícones */
+.icone { width: 1.6rem; height: 1.6rem; color: var(--acento); }
+
+/* Números: bento de 12 colunas */
+.bento { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+.num-cartao { display: flex; flex-direction: column; justify-content: flex-end; gap: .2rem; min-height: 9.5rem; padding: 1.4rem; grid-column: span var(--col-m, 1); }
+.num-cartao .icone { margin-bottom: auto; }
+.cartao__cat { font-family: var(--mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--acento-2); }
+.numero { font-family: var(--mono); font-variant-numeric: tabular-nums; font-size: clamp(2.1rem, 4.4vw, 3.2rem); font-weight: 600; line-height: 1.05; letter-spacing: -.03em; }
+.rotulo { color: var(--suave); font-size: .92rem; }
+.cartao--destaque { min-height: 16rem; border-color: rgb(94 234 212 / .25); background: linear-gradient(160deg, rgb(94 234 212 / .1), var(--superficie) 60%); }
+.cartao--destaque .icone { position: absolute; right: -1.5rem; top: -1.5rem; width: 13rem; height: 13rem; opacity: .12; stroke-width: .7; }
+.cartao--destaque .numero { font-size: clamp(3.8rem, 9vw, 7rem); color: var(--acento); }
+.cartao--destaque .rotulo { font-size: 1.1rem; }
+@media (min-width: 56rem) {
+  .bento { grid-template-columns: repeat(12, 1fr); }
+  .num-cartao { grid-column: span var(--col, 3); grid-row: span var(--lin, 1); }
+}
+
+/* Barras (marcas finas, valor rotulado) */
+.barra__trilho { height: 6px; background: var(--superficie-forte); border-radius: 3px; overflow: hidden; }
+.barra__preenchimento { height: 100%; background: linear-gradient(90deg, var(--acento), var(--acento-3)); border-radius: 3px; transform-origin: left; transform: scaleX(var(--pct)); }
+
+/* Entregas: lista ranqueada em barras largas */
+.entregas { display: grid; gap: .25rem 3.5rem; }
+.entrega { display: grid; grid-template-columns: 2.9rem 1fr auto; grid-template-areas: 'i n v' 'i b b'; align-items: center; column-gap: 1rem; row-gap: .55rem; padding: 1.1rem .25rem; border-bottom: 1px solid var(--borda); }
+.entrega__icone { grid-area: i; display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 12px; background: rgb(94 234 212 / .08); border: 1px solid rgb(94 234 212 / .2); transition: transform 300ms var(--mola), background 200ms var(--ease-out); }
+.entrega__nome { grid-area: n; font-size: 1.05rem; }
+.entrega__valor { grid-area: v; font-family: var(--mono); font-size: 1.3rem; font-variant-numeric: tabular-nums; }
+.entrega .barra__trilho { grid-area: b; }
+@media (hover: hover) and (pointer: fine) { .entrega:hover .entrega__icone { transform: scale(1.1) rotate(-4deg); background: rgb(94 234 212 / .16); } }
+@media (min-width: 56rem) { .entregas { grid-template-columns: 1fr 1fr; } }
+
+/* Stack: ranking em cartões, os 3 primeiros maiores */
+.ranking { display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+.ranking .cartao { display: grid; gap: .25rem; align-content: end; min-height: 10rem; padding: 1.4rem; }
+.ranking .cartao--topo { grid-column: 1 / -1; min-height: 12rem; border-color: rgb(167 139 250 / .3); background: linear-gradient(160deg, rgb(139 108 246 / .12), var(--superficie) 60%); }
+.ranking h3 { font-size: 1.15rem; letter-spacing: -.01em; }
+.ranking .cartao--topo h3 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); letter-spacing: -.03em; }
+.posicao { font-family: var(--mono); font-size: .8rem; color: var(--acento-2); margin-bottom: auto; }
+.ranking .barra__trilho { margin-top: .8rem; }
+@media (min-width: 56rem) {
+  .ranking { grid-template-columns: repeat(12, 1fr); }
+  .ranking .cartao { grid-column: span 3; }
+  .ranking .cartao--topo { grid-column: span 4; }
+}
+.nota { color: var(--suave); font-size: .9rem; }
+
+/* Experiência: linha com ponto e cartão largo */
+.linha { position: relative; padding-left: 2.5rem; }
+.linha::before { content: ''; position: absolute; left: .6rem; top: .5rem; bottom: 0; width: 1px; background: linear-gradient(var(--acento), var(--borda) 85%, transparent); }
+.linha > li { position: relative; }
+.linha__ponto { position: absolute; left: calc(-2.5rem + .6rem - 6px); top: 1.5rem; width: 13px; height: 13px; border-radius: 50%; background: var(--acento); box-shadow: 0 0 0 5px rgb(94 234 212 / .16), 0 0 24px rgb(94 234 212 / .6); }
+.linha__cartao { padding: clamp(1.5rem, 4vw, 2.5rem); display: grid; gap: .5rem; max-width: 52rem; }
+.linha time { font-family: var(--mono); color: var(--acento); font-size: clamp(1.1rem, 2.4vw, 1.5rem); }
+.linha h3 { font-size: clamp(1.7rem, 4vw, 2.8rem); letter-spacing: -.03em; line-height: 1.05; }
+.linha p { color: var(--suave); font-size: 1.05rem; }

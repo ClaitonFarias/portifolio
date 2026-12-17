@@ -4,18 +4,24 @@ import stack from '../data/stack.json';
 const { tecnologias } = lerStack(stack);
 const maior = Math.max(1, ...tecnologias.map((t) => t.demandas));
 ---
-<section id="stack" class="revelar" aria-labelledby="titulo-stack">
-  <p class="sobretitulo">stack</p>
-  <h2 id="titulo-stack">Tecnologias em uso</h2>
-  <p class="intro">Apurada a partir dos projetos: quantidade de demandas que usam cada tecnologia.</p>
-  {tecnologias.length === 0 ? <p class="nota">Sem dados de stack ainda.</p> : (
-    <ul class="barras">
-      {tecnologias.map((t, i) => (
-        <li>
-          <div class="barra__topo"><span>{t.tecnologia}</span><span>{rotuloDemandas(t.demandas)}</span></div>
-          <div class="barra__trilho" role="img" aria-label={`${t.tecnologia}: ${rotuloDemandas(t.demandas)}`}><div class="barra__preenchimento" style={`--pct:${t.demandas / maior};--i:${i}`}></div></div>
-        </li>
-      ))}
-    </ul>
-  )}
+<section id="stack" class="sec sec--b" aria-labelledby="titulo-stack">
+  <div class="cont">
+    <div class="cabeca rv">
+      <p class="sobretitulo">stack</p>
+      <h2 id="titulo-stack">Tecnologias em uso</h2>
+      <p class="intro">Apurada a partir dos projetos: quantidade de demandas que usam cada tecnologia.</p>
+    </div>
+    {tecnologias.length === 0 ? <p class="nota">Sem dados de stack ainda.</p> : (
+      <ol class="ranking">
+        {tecnologias.map((t, i) => (
+          <li class:list={['cartao', 'rv', { 'cartao--topo': i < 3 }]} style={`--i:${i < 3 ? i : i % 4}`}>
+            <span class="posicao">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{t.tecnologia}</h3>
+            <p class="rotulo">{rotuloDemandas(t.demandas)}</p>
+            <div class="barra__trilho" role="img" aria-label={`${t.tecnologia}: ${rotuloDemandas(t.demandas)}`}><div class="barra__preenchimento preenche" style={`--pct:${t.demandas / maior}`}></div></div>
+          </li>
+        ))}
+      </ol>
+    )}
+  </div>
 </section>

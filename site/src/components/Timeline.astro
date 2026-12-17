@@ -3,12 +3,18 @@ import { lerLista } from '../lib/dados.js';
 import dados from '../data/timeline.json';
 const { itens } = lerLista(dados);
 ---
-<section id="experiencia" class="revelar" aria-labelledby="titulo-experiencia">
-  <p class="sobretitulo">experiencia</p>
-  <h2 id="titulo-experiencia">Experiência</h2>
-  <ol class="linha">
-    {itens.map((i) => (
-      <li><time>{i.periodo}</time><h3>{i.titulo}</h3><p>{i.descricao}</p></li>
-    ))}
-  </ol>
+<section id="experiencia" class="sec sec--c" aria-labelledby="titulo-experiencia">
+  <div class="cont">
+    <div class="cabeca rv">
+      <p class="sobretitulo">experiencia</p>
+      <h2 id="titulo-experiencia">Experiência</h2>
+    </div>
+    <ol class="linha">
+      {itens.map((i) => (
+        <li class="rv"><span class="linha__ponto" aria-hidden="true"></span>
+          <div class="cartao linha__cartao"><time>{i.periodo}</time><h3>{i.titulo}</h3><p>{i.descricao}</p></div>
+        </li>
+      ))}
+    </ol>
+  </div>
 </section>
