@@ -1,38 +1,83 @@
 <script>
+  const raiz = document.documentElement;
   const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const DURACAO_MS = 1100;
+  const DURACAO_MS = 1300;
+  const LIMIAR_NAV_PX = 24;
   const easeOut = (t: number) => 1 - Math.pow(1 - t, 4);
   const formatar = new Intl.NumberFormat('pt-BR');
+  const limitar = (v: number) => Math.min(1, Math.max(0, v));
 
+  // Contadores: o valor final já está no HTML; zera só ao entrar em cena.
   function contar(el: HTMLElement) {
     const alvo = Number(el.dataset.contador);
     if (!alvo) return;
     const inicio = performance.now();
     const passo = (agora: number) => {
-      const t = Math.min(1, (agora - inicio) / DURACAO_MS);
+      const t = limitar((agora - inicio) / DURACAO_MS);
       el.textContent = formatar.format(Math.round(alvo * easeOut(t)));
       if (t < 1) requestAnimationFrame(passo);
     };
     requestAnimationFrame(passo);
   }
-
-  const alvos = document.querySelectorAll<HTMLElement>('.revelar');
-  if (reduzir || !('IntersectionObserver' in window)) {
-    alvos.forEach((a) => a.classList.add('visivel'));
-  } else {
-    // Valor final já está no HTML (sem JS fica correto); zera só ao entrar em cena.
+  const contadores = document.querySelectorAll<HTMLElement>('[data-contador]');
+  if (!reduzir && 'IntersectionObserver' in window) {
     const obs = new IntersectionObserver((entradas) => {
       for (const e of entradas) {
         if (!e.isIntersecting) continue;
-        e.target.classList.add('visivel');
-        e.target.querySelectorAll<HTMLElement>('[data-contador]').forEach(contar);
+        contar(e.target as HTMLElement);
         obs.unobserve(e.target);
       }
+    }, { threshold: 0.6 });
+    contadores.forEach((c) => { c.textContent = '0'; obs.observe(c); });
+  }
+
+  // Fallback (sem animation-timeline): revela com IntersectionObserver.
+  if (raiz.classList.contains('fb') && 'IntersectionObserver' in window) {
+    const revelar = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        e.target.classList.add('visivel');
+        revelar.unobserve(e.target);
+      }
     }, { threshold: 0.15 });
-    alvos.forEach((a) => {
-      a.querySelectorAll<HTMLElement>('[data-contador]').forEach((c) => (c.textContent = '0'));
-      obs.observe(a);
-    });
+    document.querySelectorAll('.rv').forEach((el) => revelar.observe(el));
+  } else if (raiz.classList.contains('fb')) {
+    document.querySelectorAll('.rv').forEach((el) => el.classList.add('visivel'));
+  }
+
+  // Fallback: --p = progresso do elemento pela viewport (mesma régua de `cover` do CSS).
+  const progressivos = raiz.classList.contains('fb')
+    ? Array.from(document.querySelectorAll<HTMLElement>('[data-prog]'))
+    : [];
+  const nav = document.querySelector<HTMLElement>('.nav');
+  let pendente = false;
+  function atualizar() {
+    pendente = false;
+    nav?.classList.toggle('rolou', scrollY > LIMIAR_NAV_PX);
+    for (const el of progressivos) {
+      const [de, ate] = (el.dataset.prog ?? '0 1').split(' ').map(Number);
+      const r = el.getBoundingClientRect();
+      const cobertura = (innerHeight - r.top) / (innerHeight + r.height);
+      el.style.setProperty('--p', String(limitar((cobertura - de) / (ate - de))));
+    }
+  }
+  addEventListener('scroll', () => {
+    if (pendente) return;
+    pendente = true;
+    requestAnimationFrame(atualizar);
+  }, { passive: true });
+  atualizar();
+
+  // Scrollspy: destaca o link da seção que cruza o meio da tela.
+  const links = document.querySelectorAll<HTMLAnchorElement>('.nav nav a');
+  if ('IntersectionObserver' in window) {
+    const espiao = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (!e.isIntersecting) continue;
+        links.forEach((a) => a.setAttribute('aria-current', String(a.hash === `#${e.target.id}`)));
+      }
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    document.querySelectorAll('main > section[id]').forEach((s) => espiao.observe(s));
   }
 
   // Spotlight: posição do cursor em variáveis CSS só do cartão sob o ponteiro.
