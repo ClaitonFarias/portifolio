@@ -1,0 +1,23 @@
+/* Hero: composição só tipográfica, ocupa a altura da tela */
+.hero { position: relative; display: grid; align-items: center; min-height: 100svh; padding-block: 6.5rem 5.5rem; overflow-x: clip; }
+.hero::before { content: ''; position: absolute; inset: 12% 0 8%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side at 50% 45%, rgb(94 234 212 / .1), rgb(139 108 246 / .07) 55%, transparent); }
+.hero__texto { display: grid; justify-items: center; text-align: center; gap: clamp(1.25rem, 3vh, 2rem); }
+.hero h1 { font-size: clamp(3.3rem, 11vw, 8.5rem); line-height: .96; letter-spacing: -.055em; font-weight: 700; }
+.hero__grad { display: block; background: linear-gradient(95deg, var(--acento) 5%, var(--acento-3) 45%, #b69cff 95%); -webkit-background-clip: text; background-clip: text; color: transparent; padding-bottom: .08em; }
+.hero__sub { color: var(--suave); font-size: clamp(1.1rem, 2.1vw, 1.45rem); max-width: 42rem; text-wrap: balance; }
+.hero__tempos { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; font-family: var(--mono); }
+.hero__tempos li { border: 1px solid var(--borda-forte); background: var(--superficie); border-radius: 999px; padding: .5rem 1.05rem; font-size: .9rem; color: var(--suave); }
+.hero__tempos b { color: var(--texto); }
+.hero__texto > * { animation: entrar 700ms var(--ease-out) both; }
+.hero__texto > :nth-child(2) { animation-delay: 70ms; }
+.hero__texto > :nth-child(3) { animation-delay: 140ms; }
+.hero__texto > :nth-child(4) { animation-delay: 210ms; }
+@keyframes entrar { from { opacity: 0; transform: translateY(18px); } }
+
+/* Indicador de rolagem */
+.hero__rolar { position: absolute; left: 50%; bottom: 1.75rem; translate: -50% 0; display: grid; justify-items: center; gap: .5rem; color: var(--suave); text-decoration: none; font-family: var(--mono); font-size: .72rem; letter-spacing: .16em; text-transform: uppercase; }
+.hero__rolar::after { content: ''; width: 1px; height: 2.5rem; background: linear-gradient(var(--acento), transparent); transform-origin: top; animation: descer 2.2s var(--ease-out) infinite; }
+@keyframes descer { 0% { transform: scaleY(0); opacity: 1; } 70% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+@media (hover: hover) and (pointer: fine) { .hero__rolar:hover { color: var(--texto); } }
+@media (max-height: 40rem) { .hero__rolar { display: none; } }

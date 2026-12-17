@@ -8,8 +8,6 @@
 @keyframes prog { from { --p: 0; } to { --p: 1; } }
 @keyframes revelar { from { --r: 0; } to { --r: 1; } }
 @keyframes deriva { to { --y: -22rem; } }
-@keyframes ciclo-painel { 0%, 22% { opacity: 1; visibility: visible; } 26%, 96% { opacity: 0; visibility: hidden; } 100% { opacity: 1; visibility: visible; } }
-@keyframes ciclo-aba { 0%, 22% { color: #e6edf5; background: var(--pagina); border-bottom-color: var(--acento); } 26%, 96% { color: #7d8896; background: transparent; border-bottom-color: transparent; } 100% { color: #e6edf5; background: var(--pagina); border-bottom-color: var(--acento); } }
 
 /* Manifesto: cada palavra acende conforme --p; k/n posiciona a palavra na sequência */
 .manifesto { background: radial-gradient(60rem 26rem at 50% 50%, rgb(94 234 212 / .07), transparent 70%); }
@@ -37,7 +35,6 @@
 /* Modo timeline (CSS puro) */
 .tl .brilho { translate: 0 var(--y); animation: deriva linear both; animation-timeline: scroll(root); }
 .tl [data-prog] { animation: prog linear both; animation-timeline: view(); }
-.tl .mock-wrap { animation-range: cover 5% cover 50%; }
 .tl .manifesto__texto { animation-range: cover 18% cover 52%; }
 .tl .rv { animation: revelar linear both; animation-timeline: view();
   animation-range: entry calc(var(--i, 0) * 4%) entry calc(36% + var(--i, 0) * 4%);
@@ -50,14 +47,8 @@
 .fb .rv .preenche { transform: scaleX(0); transition: transform 900ms var(--ease-out) calc(var(--i, 0) * 70ms + 200ms); }
 .fb .rv.visivel .preenche { transform: scaleX(var(--pct)); }
 
-/* Abas do mockup trocam sozinhas (ciclo de 20 s, 5 s por aba) */
-.tl .painel:not(:first-child), .fb .painel:not(:first-child) { display: block; }
-.tl .painel, .fb .painel { animation: ciclo-painel 20s linear infinite both; animation-delay: calc(var(--k) * 5s - 20s); }
-.tl .aba, .fb .aba { animation: ciclo-aba 20s linear infinite both; animation-delay: calc(var(--k) * 5s - 20s); }
-.tl .mock:hover :is(.painel, .aba), .fb .mock:hover :is(.painel, .aba) { animation-play-state: paused; }
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .hero__texto > * { animation: none; }
+  .hero__texto > *, .hero__rolar::after { animation: none; }
   .cartao, .cartao::before, .nav, .nav__dentro { transition: none; }
 }
