@@ -1042,11 +1042,25 @@ def _criar_parser() -> argparse.ArgumentParser:
     p_add.add_argument("--fonte", choices=fontes, default="clientes")
     sub.add_parser("gerar", help="ledger -> site/src/data/stats.json e stack.json")
     sub.add_parser("relatorio", help="regera o relatório local de convergência")
+    p_fila = sub.add_parser("fila", help="lista a fila de demandas com trabalho recente")
+    grupo_fila = p_fila.add_mutually_exclusive_group()
+    grupo_fila.add_argument("--registrar", metavar="PASTA", help="enfileira a demanda da pasta")
+    grupo_fila.add_argument("--remover", metavar="PASTA", help="descarta a entrada da fila")
+    p_publicar = sub.add_parser("publicar", help="simula ou confirma a publicação dos números")
+    grupo_modo = p_publicar.add_mutually_exclusive_group(required=True)
+    grupo_modo.add_argument("--simular", action="store_true", help="mostra o delta sem gravar")
+    grupo_modo.add_argument("--confirmar", action="store_true",
+                            help="grava, gera, faz commit e push")
+    p_publicar.add_argument("pastas", nargs="*", type=Path, help="padrão: toda a fila")
     return parser
 
 
 def main(argv=None) -> None:
     args = _criar_parser().parse_args(argv)
+    if args.comando in ("fila", "publicar"):
+        import publicar  # importação tardia: publicar importa este módulo
+        publicar.executar(args)
+        return
     estado = Estado(PASTA_DADOS)
     if args.comando == "lote":
         print("lote:", dict(lote(estado, args.fonte, args.pasta)))
